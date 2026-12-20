@@ -1,0 +1,28 @@
+{
+  "name": "codepulse",
+  "version": "1.0.0",
+  "description": "Floating coding-time tracker with session score and built-in AI doubt solver",
+  "main": "src/main.js",
+  "author": "ClasherPriyash",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.tsoonami.codepulse",
+    "productName": "CodePulse",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "build/icon.png", "package.json"],
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["portable", "nsis"]
+    },
+    "portable": { "artifactName": "CodePulse-${version}-portable.exe" },
+    "nsis": { "artifactName": "CodePulse-Setup-${version}.exe", "oneClick": true }
+  }
+}
